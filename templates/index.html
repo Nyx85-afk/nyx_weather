@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Nyx Weather Station</title>
+    <style>
+        body {
+            background-color: #121212;
+            color: #e0e0e0;
+            font-family: monospace;
+            padding: 20px;
+        }
+        .container {
+            display: flex;
+            gap: 20px;
+        }
+        .chart-area {
+            flex: 2;
+            border: 1px solid #333;
+            background-color: #121212;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+        }
+        .data-panel {
+            flex: 1;
+            border: 1px solid #333;
+            padding: 15px;
+            background-color: #1a1a1a;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+    </style>
+</head>
+<body>
+    <h1>NYX_WEATHER // SYNOPTIC ANALYSIS</h1>
+    <hr style="border-color: #333;">
+    <div class="container">
+        <div class="chart-area" style="flex-direction: column;">
+            <img src="data:image/png;base64,{{ chart_img }}" alt="Isobar Chart">
+            <div style="margin-top: 15px; display: flex; gap: 20px;">
+                <a href="/hour/{{ current_hour - 1 if current_hour > 0 else 0 }}" style="color: #00ffcc; text-decoration: none; font-weight: bold;">&lt;&lt; PREV HOUR</a>
+                <span style="color: #888;">|</span>
+                <a href="/hour/{{ current_hour + 1 }}" style="color: #00ffcc; text-decoration: none; font-weight: bold;">NEXT HOUR &gt;&gt;</a>
+            </div>
+        </div>
+        <div class="data-panel">
+            <h3>METAR / STATION DATA</h3>
+            <p>Location: Kent, UK (Grid Anchor)</p>
+            <p>Forecast Step: +{{ current_hour }}h</p>
+            <p>Valid Time: {{ timestamp }}</p>
+            <p>Current Pressure: {{ pressure }} hPa</p>
+            <p>Temperature: {{ temp }} °C</p>
+        </div>
+    </div>
+</body>
+</html>
+
